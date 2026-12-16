@@ -21,8 +21,8 @@ export function Footer() {
           © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
         </div>
         <nav className="flex items-center gap-5 text-sm text-slate-400">
+          <Link href="/workspace" className="transition-colors hover:text-white">Workspace</Link>
           <Link href="/news" className="transition-colors hover:text-white">AI News</Link>
-          <Link href="/dashboard" className="transition-colors hover:text-white">Dashboard</Link>
           <Link href="/#pricing" className="transition-colors hover:text-white">Pricing</Link>
           <a href={siteConfig.social.github} className="inline-flex items-center gap-1 transition-colors hover:text-white">
             <GithubMark className="h-4 w-4" /> GitHub

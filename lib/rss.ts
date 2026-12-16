@@ -136,7 +136,7 @@ const fallbackItems: NewsItem[] = [
     id: "fallback-1",
     title: "Live AI news will appear here once this is deployed",
     link: "https://example.com",
-    source: "Nova Suite",
+    source: "Nova",
     publishedAt: new Date().toISOString(),
     summary:
       "This page aggregates public AI news RSS feeds at runtime. In a restricted network (like a sandbox) outbound feeds may be blocked, so you're seeing placeholder content. Once hosted (e.g. on Vercel), real headlines load automatically.",

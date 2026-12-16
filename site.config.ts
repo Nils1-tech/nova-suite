@@ -1,69 +1,68 @@
 /**
- * Central site configuration.
- * Change your brand name, tagline, nav and pricing here and it updates everywhere.
+ * Central site configuration for Nova — your AI coworker.
  */
 export const siteConfig = {
-  name: "Nova Suite",
+  name: "Nova",
   shortName: "Nova",
-  tagline: "One platform. Every tool your team and your audience needs.",
+  tagline: "Your AI coworker. Assign the task — it does the work.",
   description:
-    "Nova Suite is a collection of SaaS tools for organizations and the public — plus a live feed of the latest AI news, all in one place.",
+    "Nova is an AI coworker that reads your email and drafts replies, analyzes your data and forecasts outcomes, creates images, connects to your tools over MCP — powered by the model you choose: Claude, Groq, or OpenAI.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
 
   nav: [
-    { label: "Tools", href: "/#tools" },
-    { label: "AI News", href: "/news" },
+    { label: "Workspace", href: "/workspace" },
+    { label: "Skills", href: "/#skills" },
     { label: "Pricing", href: "/#pricing" },
-    { label: "Dashboard", href: "/dashboard" },
+    { label: "AI News", href: "/news" },
   ],
 
   cta: {
-    primary: { label: "Get started free", href: "/dashboard" },
+    primary: { label: "Open workspace", href: "/workspace" },
     secondary: { label: "Talk to sales", href: "mailto:hello@example.com" },
   },
 
   pricing: [
     {
-      name: "Public",
+      name: "Free",
       price: "$0",
       period: "forever",
-      description: "For individuals and the public. No card required.",
+      description: "For individuals. Bring a free Groq key and go.",
       features: [
-        "Access to all public tools",
-        "Live AI news feed",
-        "Community support",
+        "Task coworker chat",
+        "Data analysis & forecasting",
+        "Bring your own model key",
         "1 workspace",
       ],
-      cta: "Start for free",
-      href: "/dashboard",
+      cta: "Open workspace",
+      href: "/workspace",
       highlighted: false,
     },
     {
-      name: "Team",
+      name: "Pro",
       price: "$29",
       period: "per user / month",
-      description: "For growing organizations that need collaboration.",
+      description: "For professionals who want Nova on their email, data and tools.",
       features: [
-        "Everything in Public",
-        "Unlimited workspaces",
-        "Role-based access control",
-        "Shared dashboards & history",
+        "Everything in Free",
+        "Email assistant (Gmail)",
+        "Image generation",
+        "MCP tool connections",
         "Priority support",
       ],
       cta: "Start 14-day trial",
-      href: "/dashboard",
+      href: "/workspace",
       highlighted: true,
     },
     {
       name: "Enterprise",
       price: "Custom",
       period: "billed annually",
-      description: "For large orgs with security & compliance needs.",
+      description: "For teams that need Nova across the org, securely.",
       features: [
-        "Everything in Team",
+        "Everything in Pro",
         "SSO / SAML & SCIM",
         "Audit logs & data residency",
-        "Dedicated success manager",
+        "Private model routing",
         "99.9% uptime SLA",
       ],
       cta: "Contact sales",

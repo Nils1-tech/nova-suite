@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { siteConfig } from "@/site.config";
 import { Sparkles, ArrowRight, Newspaper, Zap, Globe, ShieldCheck } from "lucide-react";
+import CubeHero from "./CubeHero";
 
 const stats = [
   { icon: Zap, label: "Tools live", value: "8+" },
@@ -24,7 +25,12 @@ export function Hero() {
           New · Live AI news built in
         </span>
 
-        <h1 className="reveal-2 mx-auto mt-7 max-w-4xl text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl">
+        {/* Interactive cube */}
+        <div className="reveal-2 mt-12">
+          <CubeHero />
+        </div>
+
+        <h1 className="reveal-3 mx-auto mt-16 max-w-4xl text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl">
           <span className="gradient-text">{siteConfig.tagline}</span>
         </h1>
 

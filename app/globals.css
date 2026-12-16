@@ -29,3 +29,25 @@ body {
     @apply btn border border-slate-200 bg-white text-slate-700 hover:bg-slate-50;
   }
 }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  @page {
+    margin: 16mm;
+  }
+}

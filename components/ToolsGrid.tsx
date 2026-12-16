@@ -30,7 +30,7 @@ export function ToolsGrid() {
         {tools.map((tool) => (
           <Link
             key={tool.slug}
-            href={tool.href}
+            href={tool.status === "Soon" ? "/tools" : tool.href}
             className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-lg"
           >
             <div className="flex items-start justify-between">

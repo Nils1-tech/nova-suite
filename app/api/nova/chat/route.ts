@@ -38,27 +38,28 @@ export async function POST(req: NextRequest) {
 
   if (!history.length) return NextResponse.json({ error: "No message." }, { status: 400 });
 
-  // Resolve provider/model — "auto" lets Nova pick per task.
-  let provider: ProviderId;
-  let model = body.model;
-  let autoReason: string | undefined;
-  if ((body.provider || "groq") === "auto") {
-    const lastUser = [...history].reverse().find((m) => m.role === "user") as { text: string } | undefined;
-    const routed = autoRoute({ skills: body.skills || [], text: lastUser?.text || "" });
-    provider = routed.provider;
-    model = routed.model;
-    autoReason = routed.reason;
-  } else {
-    provider = body.provider as ProviderId;
-  }
-
   const tools = toolDefsForGroups(skills as ToolGroup[]);
   const googleAccessToken = req.cookies.get("nova_gmail_token")?.value;
 
-  // MCP is only supported through the Anthropic provider in v1.
-  const mcpServers = provider === "anthropic" ? body.mcpServers : undefined;
-
   try {
+    // Resolve provider/model — "auto" lets Nova pick per task. Done inside the
+    // try so a "no provider configured" error returns a friendly message.
+    let provider: ProviderId;
+    let model = body.model;
+    let autoReason: string | undefined;
+    if ((body.provider || "groq") === "auto") {
+      const lastUser = [...history].reverse().find((m) => m.role === "user") as { text: string } | undefined;
+      const routed = autoRoute({ skills: body.skills || [], text: lastUser?.text || "" });
+      provider = routed.provider;
+      model = routed.model;
+      autoReason = routed.reason;
+    } else {
+      provider = body.provider as ProviderId;
+    }
+
+    // MCP is only supported through the Anthropic provider in v1.
+    const mcpServers = provider === "anthropic" ? body.mcpServers : undefined;
+
     const { final, steps } = await runAgent({
       provider,
       model,

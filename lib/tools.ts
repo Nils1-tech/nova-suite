@@ -114,6 +114,16 @@ export const tools: Tool[] = [
     status: "Soon",
   },
   {
+    slug: "agent",
+    name: "Nova Agent",
+    description: "A self-hosted AI agent you install on your machine — it does real tasks with files, shell and the web.",
+    category: "Bots",
+    audience: "Both",
+    icon: "🤖",
+    href: "/tools/agent",
+    status: "Live",
+  },
+  {
     slug: "chatbot",
     name: "Chatbot Deployment",
     description: "Deploy an AI chat assistant trained on your docs to your site.",

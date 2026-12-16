@@ -115,7 +115,7 @@ async function fetchFeed(source: NewsSource): Promise<NewsItem[]> {
       signal: controller.signal,
       headers: {
         // A generic UA; many feeds reject requests without one.
-        "User-Agent": "NovaSuiteNewsBot/1.0 (+https://example.com)",
+        "User-Agent": "DeepSenseNewsBot/1.0 (+https://example.com)",
         Accept: "application/rss+xml, application/atom+xml, application/xml, text/xml, */*",
       },
       // Cache at the Next.js data layer for 15 minutes.
@@ -136,7 +136,7 @@ const fallbackItems: NewsItem[] = [
     id: "fallback-1",
     title: "Live AI news will appear here once this is deployed",
     link: "https://example.com",
-    source: "Nova",
+    source: "DeepSense",
     publishedAt: new Date().toISOString(),
     summary:
       "This page aggregates public AI news RSS feeds at runtime. In a restricted network (like a sandbox) outbound feeds may be blocked, so you're seeing placeholder content. Once hosted (e.g. on Vercel), real headlines load automatically.",

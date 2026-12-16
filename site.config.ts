@@ -1,23 +1,23 @@
 /**
- * Central site configuration for Nova — your AI coworker.
+ * Central site configuration for DeepSense — every AI model, one chat.
  */
 export const siteConfig = {
-  name: "Nova",
-  shortName: "Nova",
-  tagline: "Your AI coworker. Assign the task — it does the work.",
+  name: "DeepSense",
+  shortName: "DeepSense",
+  tagline: "Every AI model, one chat.",
   description:
-    "Nova is an AI coworker that reads your email and drafts replies, analyzes your data and forecasts outcomes, creates images, connects to your tools over MCP — powered by the model you choose: Claude, Groq, or OpenAI.",
+    "DeepSense lets you chat with the best AI models — GPT, Claude, DeepSeek, Gemini, Qwen, Llama — in one place. Switch models anytime, let it auto-pick, build your own bots, and get real work done: analysis, images, and more.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
 
   nav: [
-    { label: "Workspace", href: "/workspace" },
-    { label: "Skills", href: "/#skills" },
+    { label: "Chat", href: "/workspace" },
+    { label: "Models", href: "/#skills" },
     { label: "Pricing", href: "/#pricing" },
     { label: "AI News", href: "/news" },
   ],
 
   cta: {
-    primary: { label: "Open workspace", href: "/workspace" },
+    primary: { label: "Start chatting", href: "/workspace" },
     secondary: { label: "Talk to sales", href: "mailto:hello@example.com" },
   },
 
@@ -26,42 +26,42 @@ export const siteConfig = {
       name: "Free",
       price: "$0",
       period: "forever",
-      description: "For individuals. Bring a free Groq key and go.",
+      description: "For everyone. Chat with fast open models and build bots.",
       features: [
-        "Task coworker chat",
-        "Data analysis & forecasting",
-        "Bring your own model key",
-        "1 workspace",
+        "Fast open models (Llama, Qwen…)",
+        "Auto model routing",
+        "Create custom bots",
+        "Saved conversations",
       ],
-      cta: "Open workspace",
+      cta: "Start chatting",
       href: "/workspace",
       highlighted: false,
     },
     {
       name: "Pro",
-      price: "$29",
-      period: "per user / month",
-      description: "For professionals who want Nova on their email, data and tools.",
+      price: "$20",
+      period: "per month",
+      description: "For power users who want the best models and more.",
       features: [
         "Everything in Free",
-        "Email assistant (Gmail)",
+        "Premium models (GPT, Claude, DeepSeek…)",
+        "Data analysis & forecasting",
         "Image generation",
-        "MCP tool connections",
-        "Priority support",
+        "Priority speed",
       ],
-      cta: "Start 14-day trial",
+      cta: "Go Pro",
       href: "/workspace",
       highlighted: true,
     },
     {
-      name: "Enterprise",
+      name: "Team",
       price: "Custom",
       period: "billed annually",
-      description: "For teams that need Nova across the org, securely.",
+      description: "For teams and organizations that need DeepSense at scale.",
       features: [
         "Everything in Pro",
-        "SSO / SAML & SCIM",
-        "Audit logs & data residency",
+        "Shared team bots",
+        "SSO / SAML & admin controls",
         "Private model routing",
         "99.9% uptime SLA",
       ],

@@ -4,11 +4,11 @@ import { Pricing } from "@/components/Pricing";
 import { NewsCard } from "@/components/NewsCard";
 import { getAggregatedNews } from "@/lib/rss";
 import {
-  Mail,
+  Cpu,
+  Sparkles,
+  Bot,
   LineChart,
   Image as ImageIcon,
-  Plug,
-  MessagesSquare,
   ArrowRight,
 } from "lucide-react";
 
@@ -17,29 +17,29 @@ export const revalidate = 900;
 
 const skills = [
   {
-    icon: MessagesSquare,
-    name: "Task coworker",
-    desc: "Assign a task in plain English. Nova plans, uses its tools, and shows the outcome step by step.",
+    icon: Cpu,
+    name: "Every top model",
+    desc: "GPT, Claude, DeepSeek, Gemini, Qwen, Llama and more — in one chat. Compare answers by switching mid-conversation.",
   },
   {
-    icon: Mail,
-    name: "Email assistant",
-    desc: "Connect Gmail. Nova reads your inbox, summarizes threads, and drafts replies — you review and send.",
+    icon: Sparkles,
+    name: "Auto model routing",
+    desc: "Not sure which model? DeepSense picks the best one per question — a strong model for hard tasks, a fast one for quick chat.",
+  },
+  {
+    icon: Bot,
+    name: "Build your own bots",
+    desc: "Create custom bots with their own name, base model and personality. Save them and reuse them anytime.",
   },
   {
     icon: LineChart,
-    name: "Data analysis & forecasting",
-    desc: "Upload a spreadsheet. Nova computes precise stats, finds correlations, and forecasts with R² you can trust.",
+    name: "Data analysis",
+    desc: "Upload a spreadsheet and ask — DeepSense computes precise stats, correlations and forecasts with R² you can trust.",
   },
   {
     icon: ImageIcon,
     name: "Image generation",
-    desc: "Describe what you need and Nova creates it — concepts, mockups, illustrations, right in the chat.",
-  },
-  {
-    icon: Plug,
-    name: "MCP connections",
-    desc: "Plug Nova into external tools over MCP so it can act in the systems you already use.",
+    desc: "Describe what you need and get it right in the chat — concepts, mockups, illustrations.",
   },
 ];
 
@@ -54,13 +54,13 @@ export default async function HomePage() {
       {/* Skills */}
       <section id="skills" className="container-page py-24">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="chip mx-auto">Skills</span>
+          <span className="chip mx-auto">Why DeepSense</span>
           <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            One coworker, <span className="gradient-text">many talents</span>
+            Every model, <span className="gradient-text">plus real abilities</span>
           </h2>
           <p className="mt-3 text-slate-400">
-            Nova is a single assistant with a growing set of hands. Turn on the
-            skills you need; it decides when to use each one.
+            One subscription, every top AI model — and the tools to turn a chat
+            into finished work.
           </p>
         </div>
 
@@ -80,9 +80,9 @@ export default async function HomePage() {
             className="group flex flex-col justify-between rounded-2xl border border-brand-400/40 bg-gradient-to-br from-brand-600/20 to-cyan-500/10 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-400/70"
           >
             <div>
-              <h3 className="text-lg font-semibold text-white">Open the workspace</h3>
+              <h3 className="text-lg font-semibold text-white">Start chatting</h3>
               <p className="mt-2 text-sm text-slate-300">
-                Pick your model, switch on skills, and give Nova its first task.
+                Pick a model (or Auto), create a bot, and send your first message.
               </p>
             </div>
             <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300">
@@ -131,15 +131,15 @@ export default async function HomePage() {
           <div className="absolute inset-0 -z-10 bg-gradient-to-br from-brand-600/30 via-violet-600/20 to-cyan-500/20" />
           <div className="pointer-events-none absolute -bottom-20 left-1/2 h-56 w-[36rem] -translate-x-1/2 rounded-full bg-brand-500/25 blur-3xl" />
           <h2 className="text-3xl font-bold text-white sm:text-4xl">
-            Meet your new coworker
+            Every AI, one chat
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-slate-300">
-            Give Nova a task and watch it work — analysis, email, images and more,
-            on the model you choose.
+            Stop juggling tabs and subscriptions. Chat with every top model,
+            build your own bots, and get real work done — in DeepSense.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="/workspace" className="btn-primary px-6 py-3 text-base">
-              Open workspace
+              Start chatting
             </Link>
             <Link href="/news" className="btn-ghost px-6 py-3 text-base">
               Browse AI news

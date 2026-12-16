@@ -6,7 +6,7 @@ import Anthropic from "@anthropic-ai/sdk";
    OpenAI-compatible API (Groq, OpenAI). Pick the provider per task.
 --------------------------------------------------------------------------- */
 
-export type ProviderId = "anthropic" | "groq" | "openai";
+export type ProviderId = "anthropic" | "groq" | "openai" | "openrouter";
 
 export type ToolDef = {
   name: string;
@@ -69,6 +69,29 @@ export const PROVIDERS: Record<ProviderId, ProviderConfig> = {
     models: [
       { id: "gpt-4o", label: "GPT-4o" },
       { id: "gpt-4o-mini", label: "GPT-4o mini (cheap)" },
+    ],
+  },
+  openrouter: {
+    id: "openrouter",
+    label: "OpenRouter (300+ models)",
+    kind: "openai",
+    keyEnv: "OPENROUTER_API_KEY",
+    baseURL: "https://openrouter.ai/api/v1",
+    defaultModel: process.env.OPENROUTER_MODEL || "deepseek/deepseek-chat",
+    // A curated starter set — with OpenRouter you can also type ANY model id
+    // (the workspace has a custom-model field). Ids occasionally change; the
+    // custom field is the escape hatch.
+    models: [
+      { id: "deepseek/deepseek-chat", label: "DeepSeek V3" },
+      { id: "deepseek/deepseek-r1", label: "DeepSeek R1 (reasoning)" },
+      { id: "openai/gpt-4o", label: "GPT-4o" },
+      { id: "openai/gpt-4o-mini", label: "GPT-4o mini" },
+      { id: "google/gemini-2.0-flash-001", label: "Gemini 2.0 Flash" },
+      { id: "google/gemini-flash-1.5", label: "Gemini 1.5 Flash" },
+      { id: "anthropic/claude-3.5-sonnet", label: "Claude 3.5 Sonnet" },
+      { id: "meta-llama/llama-3.3-70b-instruct", label: "Llama 3.3 70B" },
+      { id: "mistralai/mistral-large", label: "Mistral Large" },
+      { id: "qwen/qwen-2.5-72b-instruct", label: "Qwen 2.5 72B" },
     ],
   },
 };
@@ -214,9 +237,19 @@ async function runOpenAICompatible(
       function: { name: t.name, description: t.description, parameters: t.input_schema },
     }));
 
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${key}`,
+  };
+  // OpenRouter asks clients to identify themselves (optional but recommended).
+  if (cfg.id === "openrouter") {
+    headers["HTTP-Referer"] = process.env.NEXT_PUBLIC_SITE_URL || "https://nova.app";
+    headers["X-Title"] = "Nova";
+  }
+
   const r = await fetch(`${cfg.baseURL}/chat/completions`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+    headers,
     body: JSON.stringify(body),
   });
   if (!r.ok) {
@@ -260,6 +293,55 @@ function runMock(messages: NormMsg[]): ModelResult {
     return { text: "", toolCalls: [{ id: `mock_${Date.now()}`, name, input }] };
   }
   return { text: "Mock reply: " + (lastUser?.text || ""), toolCalls: [] };
+}
+
+/* ------------------------------- Auto mode ------------------------------- */
+// Nova picks the model per task: a strong model for tasks/analysis, a fast
+// cheap one for simple chat. Routes only among configured providers.
+
+type Pick = { provider: ProviderId; model: string };
+
+const STRONG: Pick[] = [
+  { provider: "anthropic", model: "claude-opus-5-5" },
+  { provider: "openrouter", model: "deepseek/deepseek-chat" },
+  { provider: "openai", model: "gpt-4o" },
+  { provider: "groq", model: "llama-3.3-70b-versatile" },
+];
+const FAST: Pick[] = [
+  { provider: "groq", model: "llama-3.1-8b-instant" },
+  { provider: "openrouter", model: "google/gemini-flash-1.5" },
+  { provider: "openai", model: "gpt-4o-mini" },
+  { provider: "anthropic", model: "claude-haiku-5-5" },
+];
+
+export function autoRoute(opts: { skills: string[]; text: string }): {
+  provider: ProviderId;
+  model: string;
+  reason: string;
+} {
+  const mock = process.env.MOCK_LLM === "1";
+  const ok = (p: ProviderId) => mock || providerConfigured(p);
+
+  const text = opts.text || "";
+  // Route on what the message actually asks for, not just which toggles are on.
+  // Prefix matching (no trailing \b) so "analyze"/"analysis", "summarize",
+  // "computation" etc. all match. Over-matching only routes to a stronger model.
+  const taskLike =
+    /\b(analy|forecast|predict|calculat|comput|correlat|statistic|cod(e|ing)|debug|refactor|research|compar|strateg|summar|draft|write|compos|repl|email|inbox|image|imagine|pictur|draw|design|generat|create|build|chart|graph|spreadsheet|csv|report|data)/i.test(
+      text,
+    );
+  const heavy = text.length > 240 || taskLike || opts.skills.length > 1;
+
+  const list = heavy ? STRONG : FAST;
+  const chosen = list.find((p) => ok(p.provider)) || [...STRONG, ...FAST].find((p) => ok(p.provider));
+  if (!chosen)
+    throw new Error("No model provider is configured. Add a key (e.g. GROQ_API_KEY) to use Auto mode.");
+
+  const label = PROVIDERS[chosen.provider].label;
+  const reason = heavy
+    ? `Task needs reasoning/tools → ${label}`
+    : `Quick question → fast model (${label})`;
+  return { ...chosen, reason };
 }
 
 export async function runModel(opts: {

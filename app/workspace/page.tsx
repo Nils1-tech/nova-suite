@@ -31,8 +31,9 @@ type Step =
   | { type: "tool_call"; id: string; name: string; input: Record<string, unknown> }
   | { type: "tool_result"; id: string; name: string; result: unknown };
 
+type ProviderId = "anthropic" | "groq" | "openai" | "openrouter";
 type ProviderStatus = {
-  id: "anthropic" | "groq" | "openai";
+  id: ProviderId;
   label: string;
   configured: boolean;
   defaultModel: string;
@@ -51,6 +52,15 @@ type ChatMsg = {
   steps?: Step[];
   images?: string[];
   error?: string;
+  used?: { provider: string; model: string; label: string };
+  autoReason?: string;
+};
+
+const KEY_ENV: Record<ProviderId, string> = {
+  anthropic: "ANTHROPIC_API_KEY",
+  groq: "GROQ_API_KEY",
+  openai: "OPENAI_API_KEY",
+  openrouter: "OPENROUTER_API_KEY",
 };
 
 const SKILL_META: { key: ToolGroup | "mcp"; label: string; icon: typeof Database; hint: string }[] = [
@@ -62,8 +72,9 @@ const SKILL_META: { key: ToolGroup | "mcp"; label: string; icon: typeof Database
 
 export default function WorkspacePage() {
   const [status, setStatus] = useState<Status | null>(null);
-  const [provider, setProvider] = useState<ProviderStatus["id"]>("groq");
+  const [provider, setProvider] = useState<ProviderId | "auto">("auto");
   const [model, setModel] = useState<string>("");
+  const [customModel, setCustomModel] = useState<string>("");
   const [skills, setSkills] = useState<Record<string, boolean>>({
     data: true,
     images: false,
@@ -90,10 +101,10 @@ export default function WorkspacePage() {
       const r = await fetch("/api/nova/status");
       const s: Status = await r.json();
       setStatus(s);
-      // default provider = first configured, else groq
-      const firstConfigured = s.providers.find((p) => p.configured);
-      const chosen = firstConfigured?.id || "groq";
-      setProvider((prev) => (s.providers.some((p) => p.id === prev && p.configured) ? prev : chosen));
+      // Keep "auto" if selected; otherwise keep a valid provider.
+      setProvider((prev) =>
+        prev === "auto" || s.providers.some((p) => p.id === prev) ? prev : "auto",
+      );
     } catch {
       /* ignore */
     }
@@ -121,15 +132,21 @@ export default function WorkspacePage() {
 
   // Keep model in sync with provider
   useEffect(() => {
+    if (provider === "auto") {
+      setModel("");
+      return;
+    }
     const p = status?.providers.find((x) => x.id === provider);
     if (p) setModel(p.defaultModel);
+    setCustomModel("");
   }, [provider, status]);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, loading]);
 
-  const providerStatus = status?.providers.find((p) => p.id === provider);
+  const providerStatus =
+    provider === "auto" ? undefined : status?.providers.find((p) => p.id === provider);
 
   function toggleSkill(key: string) {
     setSkills((s) => ({ ...s, [key]: !s[key] }));
@@ -175,7 +192,7 @@ export default function WorkspacePage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           provider,
-          model,
+          model: provider === "auto" ? undefined : (customModel.trim() || model),
           messages: history.map((m) => ({ role: m.role, content: m.content })),
           skills: activeSkillGroups(),
           dataset: skills.data ? dataset : undefined,
@@ -194,7 +211,10 @@ export default function WorkspacePage() {
             if (res?.image_url) images.push(res.image_url);
           }
         }
-        setMessages((m) => [...m, { role: "assistant", content: data.final || "", steps, images }]);
+        setMessages((m) => [
+          ...m,
+          { role: "assistant", content: data.final || "", steps, images, used: data.used, autoReason: data.autoReason },
+        ]);
       }
     } catch {
       setMessages((m) => [...m, { role: "assistant", content: "", error: "Network error. Please try again." }]);
@@ -237,27 +257,47 @@ export default function WorkspacePage() {
           </label>
           <select
             value={provider}
-            onChange={(e) => setProvider(e.target.value as ProviderStatus["id"])}
+            onChange={(e) => setProvider(e.target.value as ProviderId | "auto")}
             className="field mb-2"
           >
+            <option value="auto" className="bg-slate-900">✨ Auto — Nova picks</option>
             {status?.providers.map((p) => (
               <option key={p.id} value={p.id} className="bg-slate-900">
                 {p.label} {p.configured ? "" : "— needs key"}
               </option>
             ))}
           </select>
-          <select value={model} onChange={(e) => setModel(e.target.value)} className="field">
-            {providerStatus?.models.map((m) => (
-              <option key={m.id} value={m.id} className="bg-slate-900">
-                {m.label}
-              </option>
-            ))}
-          </select>
-          {providerStatus && !providerStatus.configured && (
-            <p className="mt-2 flex items-start gap-1.5 text-xs text-amber-300/90">
-              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-              Add <code className="font-mono">{providerStatus.id === "groq" ? "GROQ_API_KEY" : providerStatus.id === "anthropic" ? "ANTHROPIC_API_KEY" : "OPENAI_API_KEY"}</code> in your deployment to use {providerStatus.label}.
+
+          {provider === "auto" ? (
+            <p className="flex items-start gap-1.5 rounded-lg bg-brand-500/10 px-3 py-2 text-xs text-slate-300">
+              <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan-300" />
+              Nova routes each task to the best available model — a strong one for
+              analysis &amp; tools, a fast one for quick questions.
             </p>
+          ) : (
+            <>
+              <select value={model} onChange={(e) => setModel(e.target.value)} className="field">
+                {providerStatus?.models.map((m) => (
+                  <option key={m.id} value={m.id} className="bg-slate-900">
+                    {m.label}
+                  </option>
+                ))}
+              </select>
+              {provider === "openrouter" && (
+                <input
+                  value={customModel}
+                  onChange={(e) => setCustomModel(e.target.value)}
+                  placeholder="or paste any model id (e.g. x-ai/grok-2)"
+                  className="fieldI mt-2 w-full text-xs"
+                />
+              )}
+              {providerStatus && !providerStatus.configured && (
+                <p className="mt-2 flex items-start gap-1.5 text-xs text-amber-300/90">
+                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                  Add <code className="font-mono">{KEY_ENV[providerStatus.id]}</code> in your deployment to use {providerStatus.label}.
+                </p>
+              )}
+            </>
           )}
         </div>
 
@@ -531,6 +571,15 @@ function MessageBubble({ msg }: { msg: ChatMsg }) {
           <div className="whitespace-pre-wrap rounded-2xl rounded-tl-sm bg-white/[0.04] px-4 py-3 text-sm leading-relaxed text-slate-200">
             {msg.content}
           </div>
+        )}
+
+        {/* which model answered */}
+        {msg.used && (
+          <p className="flex items-center gap-1.5 pl-1 text-[11px] text-slate-500">
+            <Cpu className="h-3 w-3" />
+            {msg.autoReason ? `Auto · ${msg.autoReason}` : msg.used.label}
+            <span className="font-mono text-slate-600">· {msg.used.model}</span>
+          </p>
         )}
       </div>
     </div>

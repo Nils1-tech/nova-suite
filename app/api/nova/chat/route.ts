@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { runAgent } from "@/lib/nova/agent";
 import { toolDefsForGroups, type Dataset, type ToolGroup } from "@/lib/nova/tools";
-import type { NormMsg, ProviderId } from "@/lib/nova/providers";
+import { autoRoute, PROVIDERS, type NormMsg, type ProviderId } from "@/lib/nova/providers";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -18,7 +18,7 @@ How you work:
 
 export async function POST(req: NextRequest) {
   let body: {
-    provider?: ProviderId;
+    provider?: ProviderId | "auto";
     model?: string;
     messages?: { role: "user" | "assistant"; content: string }[];
     skills?: ToolGroup[];
@@ -31,13 +31,26 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
 
-  const provider = body.provider || "groq";
   const skills = body.skills && body.skills.length ? body.skills : ["data", "images", "email"];
   const history: NormMsg[] = (body.messages || [])
     .filter((m) => m.content?.trim())
     .map((m) => ({ role: m.role, text: m.content }) as NormMsg);
 
   if (!history.length) return NextResponse.json({ error: "No message." }, { status: 400 });
+
+  // Resolve provider/model — "auto" lets Nova pick per task.
+  let provider: ProviderId;
+  let model = body.model;
+  let autoReason: string | undefined;
+  if ((body.provider || "groq") === "auto") {
+    const lastUser = [...history].reverse().find((m) => m.role === "user") as { text: string } | undefined;
+    const routed = autoRoute({ skills: body.skills || [], text: lastUser?.text || "" });
+    provider = routed.provider;
+    model = routed.model;
+    autoReason = routed.reason;
+  } else {
+    provider = body.provider as ProviderId;
+  }
 
   const tools = toolDefsForGroups(skills as ToolGroup[]);
   const googleAccessToken = req.cookies.get("nova_gmail_token")?.value;
@@ -48,14 +61,19 @@ export async function POST(req: NextRequest) {
   try {
     const { final, steps } = await runAgent({
       provider,
-      model: body.model,
+      model,
       system: SYSTEM,
       history,
       tools,
       ctx: { dataset: body.dataset, googleAccessToken },
       mcpServers,
     });
-    return NextResponse.json({ final, steps });
+    return NextResponse.json({
+      final,
+      steps,
+      used: { provider, model, label: PROVIDERS[provider].label },
+      autoReason,
+    });
   } catch (e) {
     return NextResponse.json(
       { error: e instanceof Error ? e.message : "Something went wrong." },

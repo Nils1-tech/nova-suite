@@ -25,7 +25,8 @@ export function Hero() {
           <p className="reveal-3 mt-6 max-w-xl text-lg text-slate-400">
             Nova reads your email and drafts replies, analyzes your data and
             forecasts outcomes, generates images, and plugs into your tools over
-            MCP — powered by the model you choose: Claude, Groq, or OpenAI.
+            MCP — on any model you choose: Claude, GPT, DeepSeek, Gemini and
+            300+ more, or let Nova pick automatically.
           </p>
 
           <div className="reveal-4 mt-8 flex flex-wrap gap-3">
@@ -43,7 +44,7 @@ export function Hero() {
               <CheckCircle2 className="h-4 w-4 text-cyan-300" /> Free with your own model key
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Cpu className="h-4 w-4 text-cyan-300" /> Claude · Groq · OpenAI
+              <Cpu className="h-4 w-4 text-cyan-300" /> 300+ models · switch anytime
             </span>
           </div>
         </div>

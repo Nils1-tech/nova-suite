@@ -85,34 +85,34 @@ export default function PdfMergePage() {
         onDragLeave={() => setDragging(false)}
         onDrop={(e) => { e.preventDefault(); setDragging(false); add(e.dataTransfer.files); }}
         className={`flex h-40 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed text-center transition-colors ${
-          dragging ? "border-brand-500 bg-brand-50" : "border-slate-300 bg-slate-50"
+          dragging ? "border-brand-500 bg-brand-500/15" : "border-white/15 bg-white/5"
         }`}
       >
         <span className="text-3xl">📄</span>
-        <p className="mt-2 font-semibold text-slate-700">Drop PDFs here, or click to add</p>
-        <p className="text-sm text-slate-500">Add two or more · reorder below</p>
+        <p className="mt-2 font-semibold text-slate-200">Drop PDFs here, or click to add</p>
+        <p className="text-sm text-slate-400">Add two or more · reorder below</p>
         <input type="file" accept="application/pdf" multiple className="hidden" onChange={(e) => add(e.target.files)} />
       </label>
 
       {items.length > 0 && (
         <div className="mt-6">
           <div className="mb-3 flex items-center justify-between">
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-slate-400">
               {items.length} file{items.length > 1 ? "s" : ""} · {totalPages} pages total
             </p>
-            <button onClick={() => setItems([])} className="text-sm font-medium text-slate-500 hover:text-slate-800">Clear all</button>
+            <button onClick={() => setItems([])} className="text-sm font-medium text-slate-400 hover:text-slate-100">Clear all</button>
           </div>
           <ul className="space-y-2">
             {items.map((it, i) => (
-              <li key={it.id} className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 text-sm font-semibold text-brand-700">{i + 1}</span>
+              <li key={it.id} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500/15 text-sm font-semibold text-brand-300">{i + 1}</span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-slate-800">{it.file.name}</p>
-                  <p className="text-xs text-slate-400">{human(it.file.size)}{it.pages != null ? ` · ${it.pages} pages` : " · ⚠ unreadable"}</p>
+                  <p className="truncate text-sm font-medium text-slate-100">{it.file.name}</p>
+                  <p className="text-xs text-slate-500">{human(it.file.size)}{it.pages != null ? ` · ${it.pages} pages` : " · ⚠ unreadable"}</p>
                 </div>
                 <div className="flex items-center gap-1">
-                  <button onClick={() => move(i, -1)} disabled={i === 0} className="rounded-md px-2 py-1 text-slate-500 hover:bg-slate-100 disabled:opacity-30" aria-label="Move up">↑</button>
-                  <button onClick={() => move(i, 1)} disabled={i === items.length - 1} className="rounded-md px-2 py-1 text-slate-500 hover:bg-slate-100 disabled:opacity-30" aria-label="Move down">↓</button>
+                  <button onClick={() => move(i, -1)} disabled={i === 0} className="rounded-md px-2 py-1 text-slate-400 hover:bg-white/10 disabled:opacity-30" aria-label="Move up">↑</button>
+                  <button onClick={() => move(i, 1)} disabled={i === items.length - 1} className="rounded-md px-2 py-1 text-slate-400 hover:bg-white/10 disabled:opacity-30" aria-label="Move down">↓</button>
                   <button onClick={() => remove(it.id)} className="rounded-md px-2 py-1 text-red-500 hover:bg-red-50" aria-label="Remove">✕</button>
                 </div>
               </li>

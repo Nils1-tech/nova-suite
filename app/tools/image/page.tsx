@@ -82,7 +82,7 @@ export default function ImageToolPage() {
 
   const ext = fmt === "image/jpeg" ? "jpg" : fmt === "image/png" ? "png" : "webp";
   const field =
-    "rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100";
+    "rounded-lg border border-white/10 px-3 py-2 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100";
 
   return (
     <ToolShell
@@ -101,12 +101,12 @@ export default function ImageToolPage() {
             if (f) load(f);
           }}
           className={`flex h-72 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-8 text-center transition-colors ${
-            dragging ? "border-brand-500 bg-brand-50" : "border-slate-300 bg-slate-50"
+            dragging ? "border-brand-500 bg-brand-500/15" : "border-white/15 bg-white/5"
           }`}
         >
           <span className="text-4xl">🖼️</span>
-          <p className="mt-3 font-semibold text-slate-700">Drop an image here, or click to choose</p>
-          <p className="mt-1 text-sm text-slate-500">JPG, PNG, WebP, GIF · nothing is uploaded</p>
+          <p className="mt-3 font-semibold text-slate-200">Drop an image here, or click to choose</p>
+          <p className="mt-1 text-sm text-slate-400">JPG, PNG, WebP, GIF · nothing is uploaded</p>
           <input
             type="file"
             accept="image/*"
@@ -117,27 +117,27 @@ export default function ImageToolPage() {
       ) : (
         <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
           {/* Controls */}
-          <div className="h-fit space-y-5 rounded-2xl border border-slate-200 bg-white p-5">
+          <div className="h-fit space-y-5 rounded-2xl border border-white/10 bg-white/5 p-5">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Dimensions (px)</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Dimensions (px)</p>
               <div className="mt-2 flex items-center gap-2">
                 <input type="number" value={width} onChange={(e) => setW(+e.target.value)} className={`${field} w-24`} />
-                <span className="text-slate-400">×</span>
+                <span className="text-slate-500">×</span>
                 <input type="number" value={height} onChange={(e) => setH(+e.target.value)} className={`${field} w-24`} />
               </div>
-              <label className="mt-2 flex items-center gap-2 text-sm text-slate-700">
+              <label className="mt-2 flex items-center gap-2 text-sm text-slate-200">
                 <input type="checkbox" checked={lockAspect} onChange={(e) => setLockAspect(e.target.checked)} /> Lock aspect ratio
               </label>
               <div className="mt-3 flex flex-wrap gap-2">
                 {[0.25, 0.5, 0.75, 1].map((p) => (
-                  <button key={p} onClick={() => scale(p)} className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50">
+                  <button key={p} onClick={() => scale(p)} className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-medium text-slate-300 hover:bg-white/10">
                     {p * 100}%
                   </button>
                 ))}
               </div>
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Format</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Format</p>
               <select value={fmt} onChange={(e) => setFmt(e.target.value as Fmt)} className={`${field} mt-2 w-full`}>
                 <option value="image/jpeg">JPG (smallest, no transparency)</option>
                 <option value="image/webp">WebP (small, transparency)</option>
@@ -146,17 +146,17 @@ export default function ImageToolPage() {
             </div>
             {fmt !== "image/png" && (
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
                   Quality · {Math.round(quality * 100)}%
                 </p>
                 <input type="range" min={0.1} max={1} step={0.05} value={quality} onChange={(e) => setQuality(+e.target.value)} className="mt-2 w-full accent-brand-600" />
               </div>
             )}
-            <div className="rounded-xl bg-slate-50 p-3 text-sm">
-              <div className="flex justify-between"><span className="text-slate-500">Original</span><span className="font-medium">{file && human(file.size)}</span></div>
-              <div className="flex justify-between"><span className="text-slate-500">New</span><span className="font-medium text-brand-700">{human(outSize)}</span></div>
+            <div className="rounded-xl bg-white/5 p-3 text-sm">
+              <div className="flex justify-between"><span className="text-slate-400">Original</span><span className="font-medium">{file && human(file.size)}</span></div>
+              <div className="flex justify-between"><span className="text-slate-400">New</span><span className="font-medium text-brand-300">{human(outSize)}</span></div>
               {file && outSize > 0 && (
-                <div className="flex justify-between"><span className="text-slate-500">Saved</span><span className="font-medium text-green-600">{Math.max(0, Math.round((1 - outSize / file.size) * 100))}%</span></div>
+                <div className="flex justify-between"><span className="text-slate-400">Saved</span><span className="font-medium text-green-600">{Math.max(0, Math.round((1 - outSize / file.size) * 100))}%</span></div>
               )}
             </div>
             <div className="flex gap-2">
@@ -165,7 +165,7 @@ export default function ImageToolPage() {
             </div>
           </div>
           {/* Preview */}
-          <div className="flex items-center justify-center rounded-2xl border border-slate-200 bg-[repeating-conic-gradient(#f1f5f9_0_25%,#fff_0_50%)] bg-[length:24px_24px] p-4">
+          <div className="flex items-center justify-center rounded-2xl border border-white/10 bg-[repeating-conic-gradient(#f1f5f9_0_25%,#fff_0_50%)] bg-[length:24px_24px] p-4">
             {outUrl && (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={outUrl} alt="preview" className="max-h-[520px] max-w-full rounded-lg shadow" />

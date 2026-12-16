@@ -14,7 +14,7 @@ function CodeBlock({ code }: { code: string }) {
   }
   return (
     <div className="relative">
-      <pre className="overflow-x-auto rounded-xl border border-slate-200 bg-slate-900 p-4 text-sm text-slate-100">
+      <pre className="overflow-x-auto rounded-xl border border-white/10 bg-slate-900 p-4 text-sm text-slate-100">
         <code>{code}</code>
       </pre>
       <button
@@ -34,7 +34,7 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
         {n}
       </span>
       <div className="min-w-0 flex-1 pb-2">
-        <h3 className="mb-2 font-semibold text-slate-800">{title}</h3>
+        <h3 className="mb-2 font-semibold text-slate-100">{title}</h3>
         {children}
       </div>
     </div>
@@ -49,12 +49,12 @@ export default function AgentPage() {
       description="A self-hosted AI agent you install on your own machine. Give it a task in plain English; it plans and executes with real tools — files, shell and the web — with an approval gate so it stays safe."
     >
       {/* Hero / download */}
-      <div className="rounded-2xl border border-brand-100 bg-brand-50 p-6">
+      <div className="rounded-2xl border border-brand-100 bg-brand-500/15 p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-brand-700">Runs on your machine</p>
-            <h2 className="mt-1 text-xl font-bold text-slate-900">Download &amp; install in two minutes</h2>
-            <p className="mt-1 text-sm text-slate-600">Node 18+ · works with free Groq, or any OpenAI-compatible API.</p>
+            <p className="text-sm font-semibold uppercase tracking-wide text-brand-300">Runs on your machine</p>
+            <h2 className="mt-1 text-xl font-bold text-white">Download &amp; install in two minutes</h2>
+            <p className="mt-1 text-sm text-slate-300">Node 18+ · works with free Groq, or any OpenAI-compatible API.</p>
           </div>
           <a href="/downloads/nova-agent.zip" download className="btn-primary px-6 py-3 text-base">
             ⬇ Download nova-agent.zip
@@ -72,25 +72,25 @@ export default function AgentPage() {
           ["⏰ Scheduler", "Run tasks on a cron — daily summaries, health checks, reports."],
           ["🛡️ Safe by default", "Asks before risky actions. Allowlist trusted commands. --yolo for full autonomy."],
         ].map(([t, d]) => (
-          <div key={t} className="rounded-xl border border-slate-200 bg-white p-4">
-            <p className="font-semibold text-slate-800">{t}</p>
-            <p className="mt-1 text-sm text-slate-600">{d}</p>
+          <div key={t} className="rounded-xl border border-white/10 bg-white/5 p-4">
+            <p className="font-semibold text-slate-100">{t}</p>
+            <p className="mt-1 text-sm text-slate-300">{d}</p>
           </div>
         ))}
       </div>
 
       {/* Setup steps */}
       <div className="mt-8 space-y-6">
-        <h2 className="text-lg font-bold text-slate-900">Setup</h2>
+        <h2 className="text-lg font-bold text-white">Setup</h2>
 
         <Step n={1} title="Unzip and install globally">
           <CodeBlock code={`unzip nova-agent.zip -d nova-agent\ncd nova-agent\nnpm install -g .`} />
         </Step>
 
         <Step n={2} title="Add your API key">
-          <p className="mb-2 text-sm text-slate-600">
+          <p className="mb-2 text-sm text-slate-300">
             Get a free key at{" "}
-            <a className="text-brand-700 underline" href="https://console.groq.com/keys" target="_blank" rel="noreferrer">
+            <a className="text-brand-300 underline" href="https://console.groq.com/keys" target="_blank" rel="noreferrer">
               console.groq.com/keys
             </a>
             , then:
@@ -105,16 +105,16 @@ export default function AgentPage() {
 
       {/* Power features */}
       <div className="mt-8 space-y-6">
-        <h2 className="text-lg font-bold text-slate-900">Go further</h2>
+        <h2 className="text-lg font-bold text-white">Go further</h2>
         <div>
-          <h3 className="mb-2 font-semibold text-slate-800">📱 Drive it from your phone (Telegram)</h3>
-          <p className="mb-2 text-sm text-slate-600">
+          <h3 className="mb-2 font-semibold text-slate-100">📱 Drive it from your phone (Telegram)</h3>
+          <p className="mb-2 text-sm text-slate-300">
             Create a bot with <span className="font-medium">@BotFather</span>, then:
           </p>
           <CodeBlock code={`nova-agent config --telegram-token <TOKEN> --telegram-chat-id <YOUR_CHAT_ID>\nnova-agent telegram`} />
         </div>
         <div>
-          <h3 className="mb-2 font-semibold text-slate-800">⏰ Schedule recurring tasks</h3>
+          <h3 className="mb-2 font-semibold text-slate-100">⏰ Schedule recurring tasks</h3>
           <CodeBlock code={`nova-agent schedule add "0 9 * * 1-5" "summarize my calendar and email it to me"\nnova-agent schedule list\nnova-agent daemon   # keep running to execute jobs`} />
         </div>
       </div>
@@ -129,10 +129,10 @@ export default function AgentPage() {
         </ul>
       </div>
 
-      <p className="mt-6 text-center text-sm text-slate-500">
+      <p className="mt-6 text-center text-sm text-slate-400">
         Prefer another provider? Point it at OpenAI or OpenRouter with{" "}
-        <code className="rounded bg-slate-100 px-1">--base-url</code> and{" "}
-        <code className="rounded bg-slate-100 px-1">--model</code>. Full docs are in the README inside the zip.
+        <code className="rounded bg-white/10 px-1">--base-url</code> and{" "}
+        <code className="rounded bg-white/10 px-1">--model</code>. Full docs are in the README inside the zip.
       </p>
     </ToolShell>
   );

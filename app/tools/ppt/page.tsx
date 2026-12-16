@@ -98,29 +98,29 @@ export default function PptCreatorPage() {
     >
       <div className="grid gap-6 lg:grid-cols-[400px_1fr]">
         {/* Controls */}
-        <div className="h-fit space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
+        <div className="h-fit space-y-4 rounded-2xl border border-white/10 bg-white/5 p-5">
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Deck title</label>
-            <input value={title} onChange={(e) => setTitle(e.target.value)} className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100" />
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-400">Deck title</label>
+            <input value={title} onChange={(e) => setTitle(e.target.value)} className="w-full rounded-lg border border-white/10 px-3 py-2 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100" />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Subtitle</label>
-            <input value={subtitle} onChange={(e) => setSubtitle(e.target.value)} className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100" />
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-400">Subtitle</label>
+            <input value={subtitle} onChange={(e) => setSubtitle(e.target.value)} className="w-full rounded-lg border border-white/10 px-3 py-2 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100" />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Theme</label>
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-400">Theme</label>
             <div className="flex flex-wrap gap-2">
               {(Object.keys(THEMES) as ThemeName[]).map((name) => (
-                <button key={name} onClick={() => setTheme(name)} className={`rounded-lg border px-3 py-1.5 text-sm font-medium ${theme === name ? "border-brand-500 bg-brand-50 text-brand-700" : "border-slate-200 text-slate-600"}`}>
+                <button key={name} onClick={() => setTheme(name)} className={`rounded-lg border px-3 py-1.5 text-sm font-medium ${theme === name ? "border-brand-500 bg-brand-500/15 text-brand-300" : "border-white/10 text-slate-300"}`}>
                   {name}
                 </button>
               ))}
             </div>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Outline</label>
-            <p className="mb-2 text-xs text-slate-400">First line of each block = slide title. Lines below = bullets. Leave a blank line between slides.</p>
-            <textarea value={outline} onChange={(e) => setOutline(e.target.value)} className="h-72 w-full resize-y rounded-lg border border-slate-200 p-3 font-mono text-xs outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100" />
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-400">Outline</label>
+            <p className="mb-2 text-xs text-slate-500">First line of each block = slide title. Lines below = bullets. Leave a blank line between slides.</p>
+            <textarea value={outline} onChange={(e) => setOutline(e.target.value)} className="h-72 w-full resize-y rounded-lg border border-white/10 p-3 font-mono text-xs outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100" />
           </div>
           <button onClick={download} disabled={busy || !slides.length} className="btn-primary w-full py-3 text-base disabled:opacity-50">
             {busy ? "Building…" : `⬇ Download .pptx (${slides.length + 1} slides)`}
@@ -129,17 +129,17 @@ export default function PptCreatorPage() {
 
         {/* Preview */}
         <div>
-          <p className="mb-3 text-sm font-semibold text-slate-700">Preview</p>
+          <p className="mb-3 text-sm font-semibold text-slate-200">Preview</p>
           <div className="grid gap-4 sm:grid-cols-2">
             {/* title slide */}
-            <div className="flex aspect-video flex-col justify-center rounded-xl border border-slate-200 p-5 shadow-sm" style={{ background: `#${t.bg}` }}>
+            <div className="flex aspect-video flex-col justify-center rounded-xl border border-white/10 p-5 shadow-sm" style={{ background: `#${t.bg}` }}>
               <div className="mb-2 h-1 w-10 rounded" style={{ background: `#${t.accent}` }} />
               <p className="text-lg font-bold leading-tight" style={{ color: `#${t.title}` }}>{title || "Untitled"}</p>
               <p className="mt-1 text-xs" style={{ color: `#${t.text}` }}>{subtitle}</p>
             </div>
             {/* content slides */}
             {slides.map((s, i) => (
-              <div key={i} className="flex aspect-video flex-col rounded-xl border border-slate-200 p-5 shadow-sm" style={{ background: `#${t.bg}` }}>
+              <div key={i} className="flex aspect-video flex-col rounded-xl border border-white/10 p-5 shadow-sm" style={{ background: `#${t.bg}` }}>
                 <p className="text-sm font-bold leading-tight" style={{ color: `#${t.title}` }}>{s.title}</p>
                 <div className="mt-1 mb-2 h-0.5 w-8 rounded" style={{ background: `#${t.accent}` }} />
                 <ul className="space-y-1">

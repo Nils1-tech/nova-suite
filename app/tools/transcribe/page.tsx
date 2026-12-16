@@ -98,24 +98,24 @@ export default function TranscribePage() {
     >
       <div className="grid gap-6 lg:grid-cols-[400px_1fr]">
         {/* INPUT */}
-        <div className="h-fit space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
+        <div className="h-fit space-y-4 rounded-2xl border border-white/10 bg-white/5 p-5">
           <label
             onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
             onDragLeave={() => setDragging(false)}
             onDrop={(e) => { e.preventDefault(); setDragging(false); const f = e.dataTransfer.files?.[0]; if (f) setFile(f); }}
             className={`flex h-36 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed text-center transition-colors ${
-              dragging ? "border-brand-500 bg-brand-50" : "border-slate-300 bg-slate-50"
+              dragging ? "border-brand-500 bg-brand-500/15" : "border-white/15 bg-white/5"
             }`}
           >
             <span className="text-3xl">🎧</span>
-            <p className="mt-2 text-sm font-semibold text-slate-700">Drop audio/video, or click</p>
-            <p className="text-xs text-slate-500">MP3, WAV, M4A, MP4, WebM · up to 25 MB</p>
+            <p className="mt-2 text-sm font-semibold text-slate-200">Drop audio/video, or click</p>
+            <p className="text-xs text-slate-400">MP3, WAV, M4A, MP4, WebM · up to 25 MB</p>
             <input type="file" accept="audio/*,video/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) setFile(f); }} />
           </label>
 
           <div className="flex items-center gap-2">
             <div className="h-px flex-1 bg-slate-200" />
-            <span className="text-xs font-medium text-slate-400">or record</span>
+            <span className="text-xs font-medium text-slate-500">or record</span>
             <div className="h-px flex-1 bg-slate-200" />
           </div>
 
@@ -128,21 +128,21 @@ export default function TranscribePage() {
           )}
 
           {file && (
-            <div className="flex items-center justify-between rounded-xl bg-slate-50 p-3 text-sm">
-              <span className="min-w-0 flex-1 truncate font-medium text-slate-700">{file.name}</span>
-              <span className="ml-2 shrink-0 text-slate-400">{human(file.size)}</span>
+            <div className="flex items-center justify-between rounded-xl bg-white/5 p-3 text-sm">
+              <span className="min-w-0 flex-1 truncate font-medium text-slate-200">{file.name}</span>
+              <span className="ml-2 shrink-0 text-slate-500">{human(file.size)}</span>
             </div>
           )}
 
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-400">
               Language (optional)
             </label>
             <input
               value={language}
               onChange={(e) => setLanguage(e.target.value)}
               placeholder="auto-detect — or e.g. en, hi, es"
-              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
+              className="w-full rounded-lg border border-white/10 px-3 py-2 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
             />
           </div>
 
@@ -152,9 +152,9 @@ export default function TranscribePage() {
         </div>
 
         {/* OUTPUT */}
-        <div className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5">
+        <div className="flex flex-col rounded-2xl border border-white/10 bg-white/5 p-5">
           <div className="mb-3 flex items-center justify-between">
-            <span className="text-sm font-semibold text-slate-700">Transcript</span>
+            <span className="text-sm font-semibold text-slate-200">Transcript</span>
             {text && (
               <div className="flex gap-2">
                 <button onClick={copy} className="btn-ghost px-4 py-1.5 text-sm">{copied ? "Copied ✓" : "Copy"}</button>
@@ -168,13 +168,13 @@ export default function TranscribePage() {
           {loading && (
             <div className="space-y-2">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="h-4 animate-pulse rounded bg-slate-100" style={{ width: `${95 - i * 7}%` }} />
+                <div key={i} className="h-4 animate-pulse rounded bg-white/10" style={{ width: `${95 - i * 7}%` }} />
               ))}
             </div>
           )}
 
           {!loading && !error && !text && (
-            <div className="flex flex-1 items-center justify-center py-16 text-center text-slate-400">
+            <div className="flex flex-1 items-center justify-center py-16 text-center text-slate-500">
               <p>Add a file or record, then hit Transcribe.<br />Your transcript appears here.</p>
             </div>
           )}
@@ -183,10 +183,10 @@ export default function TranscribePage() {
             <textarea
               value={text}
               onChange={(e) => setText(e.target.value)}
-              className="min-h-[340px] flex-1 resize-y rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-slate-800 outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
+              className="min-h-[340px] flex-1 resize-y rounded-xl border border-white/10 bg-white/5 p-4 text-sm leading-relaxed text-slate-100 outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
             />
           )}
-          {text && <p className="mt-2 text-xs text-slate-400">Editable — fix any names or punctuation before you copy.</p>}
+          {text && <p className="mt-2 text-xs text-slate-500">Editable — fix any names or punctuation before you copy.</p>}
         </div>
       </div>
     </ToolShell>

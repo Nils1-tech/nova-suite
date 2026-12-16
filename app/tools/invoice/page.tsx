@@ -49,10 +49,10 @@ export default function InvoiceMakerPage() {
   }
 
   const field =
-    "w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100";
+    "w-full rounded-lg border border-white/10 px-3 py-2 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100";
   // inline variant (no w-full) for flex rows
   const fieldI =
-    "rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100";
+    "rounded-lg border border-white/10 px-3 py-2 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100";
 
   return (
     <ToolShell
@@ -62,43 +62,43 @@ export default function InvoiceMakerPage() {
     >
       <div className="grid gap-6 lg:grid-cols-[400px_1fr]">
         {/* FORM */}
-        <div className="h-fit space-y-5 rounded-2xl border border-slate-200 bg-white p-5">
+        <div className="h-fit space-y-5 rounded-2xl border border-white/10 bg-white/5 p-5">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Invoice #</label>
+              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-400">Invoice #</label>
               <input value={number} onChange={(e) => setNumber(e.target.value)} className={field} />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Currency</label>
+              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-400">Currency</label>
               <select value={symbol} onChange={(e) => setSymbol(e.target.value)} className={field}>
                 {CURRENCIES.map((c) => <option key={c.label} value={c.symbol}>{c.label}</option>)}
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Issue date</label>
+              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-400">Issue date</label>
               <input type="date" value={issueDate} onChange={(e) => setIssueDate(e.target.value)} className={field} />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Due date</label>
+              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-400">Due date</label>
               <input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} className={field} />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">From</label>
+              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-400">From</label>
               <input value={fromName} onChange={(e) => setFromName(e.target.value)} className={`${field} mb-2`} />
               <textarea value={fromDetails} onChange={(e) => setFromDetails(e.target.value)} className={`${field} h-20 resize-y`} />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Bill to</label>
+              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-400">Bill to</label>
               <input value={toName} onChange={(e) => setToName(e.target.value)} className={`${field} mb-2`} />
               <textarea value={toDetails} onChange={(e) => setToDetails(e.target.value)} className={`${field} h-20 resize-y`} />
             </div>
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Line items</label>
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-400">Line items</label>
             <div className="space-y-2">
               {lines.map((l) => (
                 <div key={l.id} className="flex items-center gap-2">
@@ -109,30 +109,30 @@ export default function InvoiceMakerPage() {
                 </div>
               ))}
             </div>
-            <button onClick={addLine} className="mt-2 text-sm font-semibold text-brand-600">+ Add line</button>
+            <button onClick={addLine} className="mt-2 text-sm font-semibold text-cyan-300">+ Add line</button>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Tax %</label>
+              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-400">Tax %</label>
               <input type="number" value={taxPct} onChange={(e) => setTaxPct(+e.target.value)} className={field} />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Accent color</label>
-              <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="h-10 w-full rounded-lg border border-slate-200" />
+              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-400">Accent color</label>
+              <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="h-10 w-full rounded-lg border border-white/10" />
             </div>
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Notes</label>
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-400">Notes</label>
             <textarea value={notes} onChange={(e) => setNotes(e.target.value)} className={`${field} h-16 resize-y`} />
           </div>
 
           <button onClick={() => window.print()} className="btn-primary w-full py-3 text-base">⬇ Download PDF</button>
         </div>
 
-        {/* PREVIEW */}
-        <div className="print-area rounded-2xl border border-slate-200 bg-white p-10 shadow-sm">
+        {/* PREVIEW — a white paper sheet (stays light for a clean PDF) */}
+        <div className="print-area rounded-2xl border border-white/10 bg-white p-10 text-slate-900 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)]">
           <div className="flex items-start justify-between gap-6">
             <div>
               <h2 className="text-2xl font-bold" style={{ color: accent }}>{fromName || "Your Business"}</h2>
@@ -159,10 +159,10 @@ export default function InvoiceMakerPage() {
           <table className="mt-8 w-full text-sm">
             <thead>
               <tr style={{ borderBottom: `2px solid ${accent}` }} className="text-left">
-                <th className="pb-2 font-semibold text-slate-600">Description</th>
-                <th className="pb-2 text-right font-semibold text-slate-600">Qty</th>
-                <th className="pb-2 text-right font-semibold text-slate-600">Rate</th>
-                <th className="pb-2 text-right font-semibold text-slate-600">Amount</th>
+                <th className="pb-2 font-semibold text-slate-700">Description</th>
+                <th className="pb-2 text-right font-semibold text-slate-700">Qty</th>
+                <th className="pb-2 text-right font-semibold text-slate-700">Rate</th>
+                <th className="pb-2 text-right font-semibold text-slate-700">Amount</th>
               </tr>
             </thead>
             <tbody>
@@ -188,7 +188,7 @@ export default function InvoiceMakerPage() {
           </div>
 
           {notes && (
-            <div className="mt-10 border-t border-slate-100 pt-4">
+            <div className="mt-10 border-t border-slate-200 pt-4">
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Notes</p>
               <p className="mt-1 whitespace-pre-line text-sm text-slate-600">{notes}</p>
             </div>

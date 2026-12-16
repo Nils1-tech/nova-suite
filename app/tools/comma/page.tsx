@@ -42,9 +42,9 @@ export default function CommaSeparatorPage() {
   }
 
   const chk =
-    "flex items-center gap-2 text-sm text-slate-700 cursor-pointer select-none";
+    "flex items-center gap-2 text-sm text-slate-200 cursor-pointer select-none";
   const field =
-    "rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100";
+    "rounded-lg border border-white/10 px-3 py-2 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100";
 
   return (
     <ToolShell
@@ -54,18 +54,18 @@ export default function CommaSeparatorPage() {
     >
       <div className="grid gap-6 lg:grid-cols-2">
         <div>
-          <label className="mb-2 block text-sm font-semibold text-slate-700">
+          <label className="mb-2 block text-sm font-semibold text-slate-200">
             Input
           </label>
           <textarea
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={"one\ntwo\nthree"}
-            className="h-64 w-full resize-y rounded-xl border border-slate-200 p-3 font-mono text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
+            className="h-64 w-full resize-y rounded-xl border border-white/10 p-3 font-mono text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
           />
-          <div className="mt-4 grid gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div className="mt-4 grid gap-4 rounded-xl border border-white/10 bg-white/5 p-4">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-sm font-medium text-slate-600">Split by</span>
+              <span className="text-sm font-medium text-slate-300">Split by</span>
               <select
                 value={splitBy}
                 onChange={(e) => setSplitBy(e.target.value as SplitBy)}
@@ -84,7 +84,7 @@ export default function CommaSeparatorPage() {
                   placeholder=";"
                 />
               )}
-              <span className="text-sm font-medium text-slate-600">Join with</span>
+              <span className="text-sm font-medium text-slate-300">Join with</span>
               <input
                 value={joiner}
                 onChange={(e) => setJoiner(e.target.value)}
@@ -106,13 +106,13 @@ export default function CommaSeparatorPage() {
               </label>
             </div>
             <div className="flex items-center gap-3">
-              <span className="text-sm font-medium text-slate-600">Wrap each in</span>
+              <span className="text-sm font-medium text-slate-300">Wrap each in</span>
               {([["", "none"], ["'", "' '"], ['"', '" "']] as const).map(([v, label]) => (
                 <button
                   key={label}
                   onClick={() => setWrap(v)}
                   className={`rounded-md px-3 py-1 text-sm font-medium ${
-                    wrap === v ? "bg-brand-600 text-white" : "bg-white border border-slate-200 text-slate-600"
+                    wrap === v ? "bg-brand-600 text-white" : "bg-white/5 border border-white/10 text-slate-300"
                   }`}
                 >
                   {label}
@@ -124,8 +124,8 @@ export default function CommaSeparatorPage() {
 
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <label className="text-sm font-semibold text-slate-700">
-              Output <span className="font-normal text-slate-400">· {count} items</span>
+            <label className="text-sm font-semibold text-slate-200">
+              Output <span className="font-normal text-slate-500">· {count} items</span>
             </label>
             <button onClick={copy} className="btn-primary px-4 py-1.5 text-sm">
               {copied ? "Copied ✓" : "Copy"}
@@ -134,11 +134,11 @@ export default function CommaSeparatorPage() {
           <textarea
             readOnly
             value={output}
-            className="h-64 w-full resize-y rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-sm outline-none"
+            className="h-64 w-full resize-y rounded-xl border border-white/10 bg-white/5 p-3 font-mono text-sm outline-none"
           />
-          <p className="mt-3 text-sm text-slate-500">
+          <p className="mt-3 text-sm text-slate-400">
             Tip: paste a column from a spreadsheet to get a clean comma list for SQL
-            <code className="mx-1 rounded bg-slate-100 px-1">IN (…)</code>, CSV, or tags.
+            <code className="mx-1 rounded bg-white/10 px-1">IN (…)</code>, CSV, or tags.
           </p>
         </div>
       </div>

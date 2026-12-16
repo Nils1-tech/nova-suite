@@ -52,7 +52,7 @@ export default function WriterPage() {
   }
 
   const field =
-    "w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100";
+    "w-full rounded-lg border border-white/10 px-3 py-2 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100";
 
   return (
     <ToolShell
@@ -62,37 +62,37 @@ export default function WriterPage() {
     >
       <div className="grid gap-6 lg:grid-cols-[360px_1fr]">
         {/* Controls */}
-        <div className="h-fit space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
+        <div className="h-fit space-y-4 rounded-2xl border border-white/10 bg-white/5 p-5">
           <div>
-            <label className="mb-1 block text-sm font-semibold text-slate-700">What should I write about?</label>
+            <label className="mb-1 block text-sm font-semibold text-slate-200">What should I write about?</label>
             <textarea
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
               placeholder="e.g. A follow-up email to a client who hasn't replied in a week about the project proposal"
-              className="h-28 w-full resize-y rounded-lg border border-slate-200 p-3 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
+              className="h-28 w-full resize-y rounded-lg border border-white/10 p-3 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Type</label>
+              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-400">Type</label>
               <select value={type} onChange={(e) => setType(e.target.value)} className={field}>
                 {TYPES.map((t) => <option key={t}>{t}</option>)}
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Tone</label>
+              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-400">Tone</label>
               <select value={tone} onChange={(e) => setTone(e.target.value)} className={field}>
                 {TONES.map((t) => <option key={t}>{t}</option>)}
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Length</label>
+              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-400">Length</label>
               <select value={length} onChange={(e) => setLength(e.target.value)} className={field}>
                 {LENGTHS.map((t) => <option key={t}>{t}</option>)}
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Language</label>
+              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-400">Language</label>
               <input value={language} onChange={(e) => setLanguage(e.target.value)} className={field} />
             </div>
           </div>
@@ -102,9 +102,9 @@ export default function WriterPage() {
         </div>
 
         {/* Output */}
-        <div className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5">
+        <div className="flex flex-col rounded-2xl border border-white/10 bg-white/5 p-5">
           <div className="mb-3 flex items-center justify-between">
-            <span className="text-sm font-semibold text-slate-700">Result</span>
+            <span className="text-sm font-semibold text-slate-200">Result</span>
             {output && (
               <button onClick={copy} className="btn-ghost px-4 py-1.5 text-sm">
                 {copied ? "Copied ✓" : "Copy"}
@@ -119,13 +119,13 @@ export default function WriterPage() {
           {loading && (
             <div className="space-y-2">
               {Array.from({ length: 5 }).map((_, i) => (
-                <div key={i} className="h-4 animate-pulse rounded bg-slate-100" style={{ width: `${90 - i * 8}%` }} />
+                <div key={i} className="h-4 animate-pulse rounded bg-white/10" style={{ width: `${90 - i * 8}%` }} />
               ))}
             </div>
           )}
 
           {!loading && !error && !output && (
-            <div className="flex flex-1 items-center justify-center py-16 text-center text-slate-400">
+            <div className="flex flex-1 items-center justify-center py-16 text-center text-slate-500">
               <p>Describe your topic and hit Generate.<br />Your draft appears here.</p>
             </div>
           )}
@@ -134,10 +134,10 @@ export default function WriterPage() {
             <textarea
               value={output}
               onChange={(e) => setOutput(e.target.value)}
-              className="min-h-[340px] flex-1 resize-y rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-slate-800 outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
+              className="min-h-[340px] flex-1 resize-y rounded-xl border border-white/10 bg-white/5 p-4 text-sm leading-relaxed text-slate-100 outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
             />
           )}
-          {output && <p className="mt-2 text-xs text-slate-400">Editable — tweak it before you copy.</p>}
+          {output && <p className="mt-2 text-xs text-slate-500">Editable — tweak it before you copy.</p>}
         </div>
       </div>
     </ToolShell>

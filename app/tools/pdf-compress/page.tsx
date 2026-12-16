@@ -102,40 +102,40 @@ export default function PdfCompressPage() {
         onDragLeave={() => setDragging(false)}
         onDrop={(e) => { e.preventDefault(); setDragging(false); pick(e.dataTransfer.files); }}
         className={`flex h-40 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed text-center transition-colors ${
-          dragging ? "border-brand-500 bg-brand-50" : "border-slate-300 bg-slate-50"
+          dragging ? "border-brand-500 bg-brand-500/15" : "border-white/15 bg-white/5"
         }`}
       >
         <span className="text-3xl">🗜️</span>
-        <p className="mt-2 font-semibold text-slate-700">
+        <p className="mt-2 font-semibold text-slate-200">
           {file ? "Choose a different PDF" : "Drop a PDF here, or click to choose"}
         </p>
-        <p className="text-sm text-slate-500">One file at a time</p>
+        <p className="text-sm text-slate-400">One file at a time</p>
         <input type="file" accept="application/pdf" className="hidden" onChange={(e) => pick(e.target.files)} />
       </label>
 
       {file && (
         <div className="mt-6">
-          <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3">
+          <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
             <span className="text-xl">📄</span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-slate-800">{file.name}</p>
-              <p className="text-xs text-slate-400">{human(file.size)}</p>
+              <p className="truncate text-sm font-medium text-slate-100">{file.name}</p>
+              <p className="text-xs text-slate-500">{human(file.size)}</p>
             </div>
           </div>
 
           <div className="mt-5">
-            <p className="mb-2 text-sm font-semibold text-slate-700">Compression level</p>
+            <p className="mb-2 text-sm font-semibold text-slate-200">Compression level</p>
             <div className="grid gap-2 sm:grid-cols-3">
               {(Object.keys(LEVELS) as Level[]).map((k) => (
                 <button
                   key={k}
                   onClick={() => setLevel(k)}
                   className={`rounded-xl border p-3 text-left transition-colors ${
-                    level === k ? "border-brand-500 bg-brand-50" : "border-slate-200 bg-white hover:border-slate-300"
+                    level === k ? "border-brand-500 bg-brand-500/15" : "border-white/10 bg-white/5 hover:border-white/15"
                   }`}
                 >
-                  <span className="block text-sm font-semibold text-slate-800">{LEVELS[k].label}</span>
-                  <span className="block text-xs text-slate-500">{LEVELS[k].hint}</span>
+                  <span className="block text-sm font-semibold text-slate-100">{LEVELS[k].label}</span>
+                  <span className="block text-xs text-slate-400">{LEVELS[k].hint}</span>
                 </button>
               ))}
             </div>
@@ -158,15 +158,15 @@ export default function PdfCompressPage() {
             <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="text-sm text-slate-500">{human(file.size)} → <span className="font-semibold text-slate-800">{human(result.size)}</span></p>
-                  <p className={`text-lg font-bold ${saved > 0 ? "text-emerald-700" : "text-slate-600"}`}>
+                  <p className="text-sm text-slate-400">{human(file.size)} → <span className="font-semibold text-slate-100">{human(result.size)}</span></p>
+                  <p className={`text-lg font-bold ${saved > 0 ? "text-emerald-700" : "text-slate-300"}`}>
                     {saved > 0 ? `${(saved * 100).toFixed(0)}% smaller` : "No size reduction — try a smaller level"}
                   </p>
                 </div>
                 <a href={result.url} download={result.name} className="btn-primary px-5 py-2.5">Download</a>
               </div>
               {saved <= 0 && (
-                <p className="mt-2 text-xs text-slate-500">
+                <p className="mt-2 text-xs text-slate-400">
                   Some PDFs (mostly plain text) are already small; rasterizing can&apos;t beat them. The original is unchanged.
                 </p>
               )}

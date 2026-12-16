@@ -6,9 +6,9 @@ import { ToolShell } from "@/components/ToolShell";
 
 type Row = Record<string, unknown>;
 
-const SERIES = "#257de0"; // validated categorical slot 1 (light)
-const GRID = "#e8edf2";
-const TEXT2 = "#666666";
+const SERIES = "#598cff"; // validated categorical slot 1 (dark surface)
+const GRID = "rgba(148,163,184,0.15)"; // recessive gridlines on dark
+const TEXT2 = "#94a3b8"; // slate-400 axis labels
 
 function isNum(v: unknown): v is number {
   return typeof v === "number" && !isNaN(v);
@@ -58,7 +58,7 @@ function BarChart({ data }: { data: { label: string; value: number }[] }) {
           );
         })}
         {/* baseline */}
-        <line x1={padL} y1={padT + plotH} x2={W - padR} y2={padT + plotH} stroke="#cbd5e1" strokeWidth={1} />
+        <line x1={padL} y1={padT + plotH} x2={W - padR} y2={padT + plotH} stroke="rgba(148,163,184,0.35)" strokeWidth={1} />
       </svg>
       {hover != null && data[hover] && (
         <div className="pointer-events-none absolute left-1/2 top-2 -translate-x-1/2 rounded-lg bg-slate-900 px-3 py-1.5 text-xs text-white shadow">
@@ -129,7 +129,7 @@ export default function ExcelDashboardPage() {
     return { sum, avg: sum / vals.length, min: Math.min(...vals), max: Math.max(...vals), count: vals.length };
   }, [rows, numCol]);
 
-  const field = "rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100";
+  const field = "rounded-lg border border-white/10 px-3 py-2 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100";
 
   return (
     <ToolShell
@@ -143,19 +143,19 @@ export default function ExcelDashboardPage() {
           onDragLeave={() => setDragging(false)}
           onDrop={(e) => { e.preventDefault(); setDragging(false); const f = e.dataTransfer.files?.[0]; if (f) load(f); }}
           className={`flex h-60 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed text-center transition-colors ${
-            dragging ? "border-brand-500 bg-brand-50" : "border-slate-300 bg-slate-50"
+            dragging ? "border-brand-500 bg-brand-500/15" : "border-white/15 bg-white/5"
           }`}
         >
           <span className="text-4xl">📊</span>
-          <p className="mt-3 font-semibold text-slate-700">Drop a CSV or Excel file, or click</p>
-          <p className="mt-1 text-sm text-slate-500">.csv, .xlsx, .xls · parsed in your browser</p>
+          <p className="mt-3 font-semibold text-slate-200">Drop a CSV or Excel file, or click</p>
+          <p className="mt-1 text-sm text-slate-400">.csv, .xlsx, .xls · parsed in your browser</p>
           <input type="file" accept=".csv,.xlsx,.xls" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) load(f); }} />
         </label>
       ) : (
         <div className="space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-slate-500">
-              <span className="font-medium text-slate-700">{fileName}</span> · {rows.length} rows · {cols.length} columns
+            <p className="text-sm text-slate-400">
+              <span className="font-medium text-slate-200">{fileName}</span> · {rows.length} rows · {cols.length} columns
             </p>
             <button onClick={() => { setRows([]); setCols([]); setFileName(""); }} className="btn-ghost px-4 py-1.5 text-sm">New file</button>
           </div>
@@ -169,43 +169,43 @@ export default function ExcelDashboardPage() {
                 { label: "Max", value: fmt(stats.max) },
                 { label: "Min", value: fmt(stats.min) },
               ].map((k) => (
-                <div key={k.label} className="rounded-2xl border border-slate-200 bg-white p-5">
-                  <p className="truncate text-xs font-semibold uppercase tracking-wide text-slate-500">{k.label}</p>
-                  <p className="mt-1 text-2xl font-bold text-slate-900">{k.value}</p>
+                <div key={k.label} className="rounded-2xl border border-white/10 bg-white/5 p-5">
+                  <p className="truncate text-xs font-semibold uppercase tracking-wide text-slate-400">{k.label}</p>
+                  <p className="mt-1 text-2xl font-bold text-white">{k.value}</p>
                 </div>
               ))}
             </div>
           )}
 
           {/* Chart */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6">
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
             <div className="mb-4 flex flex-wrap items-center gap-3">
-              <span className="text-sm font-semibold text-slate-700">Chart</span>
-              <span className="text-sm text-slate-500">Sum of</span>
+              <span className="text-sm font-semibold text-slate-200">Chart</span>
+              <span className="text-sm text-slate-400">Sum of</span>
               <select value={numCol} onChange={(e) => setNumCol(e.target.value)} className={field}>
                 {numericCols.map((c) => <option key={c}>{c}</option>)}
               </select>
-              <span className="text-sm text-slate-500">by</span>
+              <span className="text-sm text-slate-400">by</span>
               <select value={catCol} onChange={(e) => setCatCol(e.target.value)} className={field}>
                 {categoryCols.concat(numericCols).map((c) => <option key={c}>{c}</option>)}
               </select>
-              <span className="text-xs text-slate-400">top 15</span>
+              <span className="text-xs text-slate-500">top 15</span>
             </div>
-            {chartData.length ? <BarChart data={chartData} /> : <p className="py-10 text-center text-slate-400">Pick a numeric column to chart.</p>}
+            {chartData.length ? <BarChart data={chartData} /> : <p className="py-10 text-center text-slate-500">Pick a numeric column to chart.</p>}
           </div>
 
           {/* Table */}
-          <div className="rounded-2xl border border-slate-200 bg-white">
-            <div className="border-b border-slate-100 px-5 py-3 text-sm font-semibold text-slate-700">Data preview (first 50 rows)</div>
+          <div className="rounded-2xl border border-white/10 bg-white/5">
+            <div className="border-b border-white/10 px-5 py-3 text-sm font-semibold text-slate-200">Data preview (first 50 rows)</div>
             <div className="max-h-[420px] overflow-auto">
               <table className="w-full text-sm">
-                <thead className="sticky top-0 bg-slate-50">
-                  <tr>{cols.map((c) => <th key={c} className="whitespace-nowrap px-4 py-2 text-left font-semibold text-slate-600">{c}</th>)}</tr>
+                <thead className="sticky top-0 bg-white/5">
+                  <tr>{cols.map((c) => <th key={c} className="whitespace-nowrap px-4 py-2 text-left font-semibold text-slate-300">{c}</th>)}</tr>
                 </thead>
                 <tbody>
                   {rows.slice(0, 50).map((r, i) => (
-                    <tr key={i} className="border-t border-slate-100">
-                      {cols.map((c) => <td key={c} className="whitespace-nowrap px-4 py-2 text-slate-700">{isNum(r[c]) ? fmt(r[c] as number) : String(r[c] ?? "")}</td>)}
+                    <tr key={i} className="border-t border-white/10">
+                      {cols.map((c) => <td key={c} className="whitespace-nowrap px-4 py-2 text-slate-200">{isNum(r[c]) ? fmt(r[c] as number) : String(r[c] ?? "")}</td>)}
                     </tr>
                   ))}
                 </tbody>
